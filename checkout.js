@@ -1,5 +1,15 @@
 
+const menuBtn = document.getElementById("side-bar");
+const mobileMenu = document.getElementById("mobile-menu");
+const closeBtn = document.getElementById("close-menu");
 
+menuBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "0";
+});
+
+closeBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "-100%";
+});
 const form = document.getElementById("form");
 const outputBox = document.getElementById("outputBox");
 

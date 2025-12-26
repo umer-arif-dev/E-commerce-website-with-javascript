@@ -1,3 +1,15 @@
+const menuBtn = document.getElementById("side-bar");
+const mobileMenu = document.getElementById("mobile-menu");
+const closeBtn = document.getElementById("close-menu");
+
+menuBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "0";
+});
+
+closeBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "-100%";
+});
+
 form = document.getElementById("form");
 
 form.addEventListener("submit", (e) => {
@@ -9,7 +21,6 @@ form.addEventListener("submit", (e) => {
 
 
   if (email === "" || subject === "" || textarea === "") {
-    // alert("Fill all the fields");
     Toastify({
       text: "Fill all the fields",
       duration: 3000,

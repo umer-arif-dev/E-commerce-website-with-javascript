@@ -9,16 +9,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
 
 
-    <!-- Toastify CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
-    <!-- Toastify JS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
 </head>
 
 <body>
-
 
     <header class="bg-[#101828]    p-[1rem] flex  justify-between items-center pl-[1rem] pr-[1rem]">
 
@@ -26,74 +23,90 @@
 
         <div class="flex items-center gap-[0.5rem] ">
             <img src="/images/wheel.png" alt="wheel" class="w-[3rem]">
-
-            <a href="index.html">
-                <h1 class="text-white text-[2rem] text-[] font-bold hover:text-[#1f5ecc] hover:scale-105 ">E-Commerce </h1>
-            </a>
-
-
+    
+            <h1 class="text-white text-[2rem] text-[] font-bold hover:text-[#1f5ecc] hover:scale-105  ">E-Commerce </h1>
+    
+    
         </div>
-
-        <!-- 
+    
+    
         <div class="">
             <ul
                 class="  flex-row items-center text-[1.1rem]  text-white gap-[1rem] hidden sm:hidden  md:flex  xl:flex-3 2xl:flex ">
-
+    
                 <li class="text-[blue]"> <a href="index.html">Home</a></li>
-                <li><a href="About.html">About</a></li>
-
-                <li> <a href="contact.html">Contact</a></li>
-            </ul>
-
-        </div> -->
-
-
-        <div class="">
-            <ul
-                class="  flex-row items-center text-[1.1rem]  text-white gap-[1rem] hidden sm:hidden  md:flex  xl:flex-3 2xl:flex ">
-
-                <li class="text-[blue]"> <a href="index.html">Home</a></li>
-                <li class="transition-all duration-300 hover:text-[#1f5ecc] hover:scale-105 "><a
-                        href="About.html">About</a>
+                <li class="transition-all duration-300 hover:text-[#1f5ecc] hover:scale-105 "><a href="About.html">About</a>
                 </li>
-
+    
                 <li class="transition-all duration-300 hover:text-[#1f5ecc] hover:scale-105"> <a
                         href="contact.html">Contact</a></li>
             </ul>
-
+    
         </div>
-
-
+    
+    
         <div
             class="flex flex-col gap-[1rem]  pr-[0.5rem] items-center sm:flex-row sm:items-center md:flex-row md:items-center xl:flex-row xl:items-center 2xl:flex-row 2xl:items-center">
-            <div>
-                <a href="icon.html"><i
-                        class="text-white text-[2rem]  fa-solid fa-heart-pulse transition-all duration-300 hover:text-[#1f5ecc] hover:scale-105"></i>
-                </a>
-            </div>
-
-            <div>
-
-                <a href="table.html"> <i
-                        class=" text-[white] text-[2rem] fa-solid fa-cart-shopping transition-all duration-300 hover:text-[#1f5ecc] hover:scale-105"></i>
-                    </i>
-                </a>
-            </div>
-
-            <a href="dashboard.html"> <button
-                    class="text-[white]    sm:hidden hidden md:hidden xl:block 2xl:block bg-[#193cb8] p-[0.7rem] pl-[2rem] pr-[2rem] rounded-[0.4rem]">Admin
-                    Dashboard</button></a>
-
-            <!-- <i class=" text-[white] text-[2rem]  fa-solid fa-bars xl:invisible 2xl:invisible"></i> -->
-            <i
-                class="  text-[white] text-[2rem] transition-all duration-300 hover:text-[#1f5ecc] hover:scale-105  fa-solid fa-bars xl:invisible 2xl:invisible"></i>
-
+    
+    
+            <a href="icon.html" class="relative">
+                <i
+                    class="text-[white] text-[2rem] fa-solid fa-heart-pulse transition-all duration-300 hover:text-[red] hover:scale-105 "></i>
+                <span id="cartWish"
+                    class="absolute top-[-10px] right-[-10px] bg-red-600 text-white text-[0.8rem] px-[6px] py-[2px] rounded-full">
+                    0
+                </span>
+    
+                <div>
+    
+    
+                    <a href="table.html" class="relative">
+                        <i
+                            class="text-[white] text-[2rem] fa-solid fa-cart-shopping hover:text-[red]  transition-all duration-300 hover:scale-105"></i>
+                        <span id="cartCount"
+                            class="absolute top-[-10px] right-[-10px] bg-red-600 text-white text-[0.8rem] px-[6px] py-[2px] rounded-full">
+                            0
+                        </span>
+                    </a>
+    
+    
+    
+    
+    
+                </div>
+    
+                <a href="dashboard.html"> <button
+                        class="text-[white]  hover:bg-[#1f5ecc] hover:scale-105 transition-all duration-300  sm:hidden hidden md:hidden xl:block 2xl:block bg-[#193cb8] p-[0.7rem] pl-[2rem] pr-[2rem] rounded-[0.4rem]">Admin
+                        Dashboard</button></a>
+    
+                <i id="side-bar"
+                    class="  text-[white] text-[2rem] transition-all duration-300 hover:text-[red] hover:scale-105  fa-solid fa-bars xl:invisible 2xl:invisible"></i>
         </div>
-
-
-
-
+    
+    
+        <div id="mobile-menu"
+            class="fixed top-0 right-[-100%] w-[70%] h-full bg-[#101828] text-white flex flex-col gap-[1.5rem] p-[2rem] transition-all duration-300 z-50">
+    
+            <i id="close-menu" class="fa-solid fa-xmark text-[2rem] self-end cursor-pointer hover:text-red-500"></i>
+    
+            <a href="index.html" class="hover:text-[#1f5ecc]">Home</a>
+            <a href="About.html" class="hover:text-[#1f5ecc]">About</a>
+            <a href="contact.html" class="hover:text-[#1f5ecc]">Contact</a>
+            <a href="dashboard.html" class="hover:text-[#1f5ecc]">Admin Dashboard</a>
+            <a href="table.html" class="hover:text-[#1f5ecc]">Cart</a>
+            <a href="icon.html" class="hover:text-[#1f5ecc]">wishlist</a>
+    
+        </div>
+    
+    
+    
+    
+    
+    
+    
     </header>
+    
+
 
     <div class="flex justify-center items-center  h-[100vh] mx-[1rem]">
 

@@ -1,3 +1,15 @@
+const menuBtn = document.getElementById("side-bar");
+const mobileMenu = document.getElementById("mobile-menu");
+const closeBtn = document.getElementById("close-menu");
+
+menuBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "0";
+});
+
+closeBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "-100%";
+});
+
 let cartArray = JSON.parse(localStorage.getItem("cart")) || [];
 let wishArray = JSON.parse(localStorage.getItem("wishlist")) || [];
 let allProducts = [];
@@ -131,7 +143,6 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
   renderProducts(filteredProducts);
 });
 
-
 function updateCartCount() {
   const cartCount = document.getElementById("cartCount");
   cartCount.textContent = cartArray.length;
@@ -142,15 +153,6 @@ function updateCartWish() {
   cartCount.textContent = wishArray.length;
 }
 
-
-
-let sideBar=document.getElementById("side-bar")
-sideBar.addEventListener("click",(e)=>{
-e.preventDefault()
-window.location.href="login.html"
-
-
-})
 fetchdata();
 updateCartCount();
 updateCartWish();

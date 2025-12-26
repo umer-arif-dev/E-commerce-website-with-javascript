@@ -1,4 +1,14 @@
+const menuBtn = document.getElementById("side-bar");
+const mobileMenu = document.getElementById("mobile-menu");
+const closeBtn = document.getElementById("close-menu");
 
+menuBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "0";
+});
+
+closeBtn.addEventListener("click", () => {
+  mobileMenu.style.right = "-100%";
+});
 let cartArray = JSON.parse(localStorage.getItem("cart")) || [];
 let wishArray = JSON.parse(localStorage.getItem("wishlist")) || [];
 
@@ -70,7 +80,6 @@ function renderCart() {
 
   totalElement.textContent = `Total: $${grandTotal.toFixed(2)}`;
 
-  
   document.querySelectorAll(".removeBtn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       let index = e.target.getAttribute("data-index");
@@ -88,7 +97,6 @@ function renderCart() {
     });
   });
 
-  
   document.querySelectorAll(".incrementBtn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       let index = e.target.getAttribute("data-index");
@@ -98,7 +106,6 @@ function renderCart() {
     });
   });
 
-  
   document.querySelectorAll(".decrementBtn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       let index = e.target.getAttribute("data-index");
@@ -117,4 +124,3 @@ function renderCart() {
 renderCart();
 updateCartCount();
 updateWishCount();
-
